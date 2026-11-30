@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F9;--surface:#fff;--ink:#0F1B2D;--muted:#64748B;--line:#E3E8F0;--brand:#2F5BEA;--ok:#1F9D6B;--late:#B7770F;--bad:#D6455D;--prog:#2F6FDE;--sh:0 1px 2px rgba(15,27,45,.05),0 8px 24px rgba(15,27,45,.06)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
+.app{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+aside{background:linear-gradient(180deg,#0A1830 0%,#0F2447 100%);color:#fff;padding:24px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px 26px}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#5B84FF,#2F5BEA);display:grid;place-items:center;box-shadow:0 6px 16px rgba(47,91,234,.45)}
+.brand b{display:block;font-size:15px;font-weight:700}.brand small{opacity:.6;font-size:12px}
+nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:#fff;opacity:.72;font:inherit;font-weight:500;padding:11px 14px;border-radius:10px;cursor:pointer;margin-bottom:4px;transition:background .15s,opacity .15s}
+nav button svg{width:18px;height:18px;flex:none}
+nav button:hover{opacity:1;background:rgba(255,255,255,.07)}
+nav button.on{opacity:1;background:rgba(255,255,255,.12);box-shadow:inset 3px 0 0 #7C9CFF}
+.side-foot{margin-top:auto;background:rgba(255,255,255,.07);border-radius:12px;padding:14px;font-size:12px;color:rgba(255,255,255,.75)}
+.side-foot b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
+main{padding:0 34px 48px;min-width:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 18px;flex-wrap:wrap}
+h1{font-size:22px;margin:0;font-weight:700}
+.sub{color:var(--muted);font-size:13px}
+.right{display:flex;align-items:center;gap:12px}
+.role{padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600;background:#E8EFFE;color:var(--prog)}
+.role.admin{background:#DDF4EA;color:var(--ok)}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 16px;border-radius:10px;cursor:pointer;transition:all .15s}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn.primary{background:linear-gradient(135deg,#4A74F5,#2F5BEA);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(47,91,234,.3)}
+.btn.primary:hover{color:#fff;filter:brightness(1.07)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.hero{border-radius:18px;padding:26px 30px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:22px;background:radial-gradient(circle at 92% 20%,rgba(255,255,255,.16),transparent 38%),radial-gradient(circle at 70% 120%,rgba(124,156,255,.45),transparent 45%),linear-gradient(120deg,#0A1830,#1B3C86 62%,#2F5BEA);box-shadow:0 14px 34px rgba(27,60,134,.28)}
+.hero h2{margin:0 0 4px;font-size:22px;font-weight:700}.hero p{margin:0;opacity:.8}
+.hero .big{text-align:right}.hero .big b{display:block;font-size:40px;line-height:1;font-weight:800}.hero .big span{opacity:.75;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:22px}
+.stat{background:var(--surface);border-radius:14px;padding:18px;box-shadow:var(--sh);display:flex;gap:14px;align-items:center}
+.ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none}.ico svg{width:22px;height:22px}
+.stat b{display:block;font-size:28px;font-weight:800;line-height:1.1}.stat span{color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:minmax(300px,1fr) 1.3fr;gap:20px;margin-bottom:22px}
+.panel{background:var(--surface);border-radius:14px;box-shadow:var(--sh);margin-bottom:22px;overflow:hidden}
+.grid2 .panel{margin:0}
+.panel h2{font-size:15px;font-weight:700;margin:0;padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px 22px;border-bottom:1px solid #EDF1F6;white-space:nowrap}
+td.wrap{white-space:normal;min-width:220px}
+th{font-weight:600;color:var(--muted);font-size:12.5px;background:#F8FAFC}
+tr:hover>td{background:#F8FAFD}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:600}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.Present,.Done{background:#DDF4EA;color:#14744F}
+.Late,.Pending{background:#FCEFD3;color:var(--late)}
+.Absent{background:#FBE3E7;color:#B42F46}
+.Leave,.Progress{background:#E1ECFC;color:#2459B8}
+.Not-marked{background:#EBEFF4;color:var(--muted)}
+select,input{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.avatar{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;margin-right:10px;vertical-align:middle}
+.form{display:grid;grid-template-columns:170px 120px 1fr auto;gap:10px;padding:16px 22px;border-bottom:1px solid var(--line);background:#F8FAFC}
+.dot{min-width:26px;height:26px;padding:0 5px;border-radius:8px;display:inline-grid;place-items:center;font-size:11px;font-weight:700}
+.empty{padding:26px 22px;color:var(--muted)}
+.donut{display:flex;align-items:center;gap:22px;padding:22px;flex-wrap:wrap;justify-content:center}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:9px;min-width:150px}
+.legend li{display:flex;align-items:center;gap:9px}.legend i{width:10px;height:10px;border-radius:3px}.legend b{margin-left:auto;padding-left:16px}
+.track{height:8px;border-radius:99px;background:#E9EEF5;width:130px;display:inline-block;vertical-align:middle;margin-right:10px;overflow:hidden}
+.fill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4A74F5,#2FB5A0)}
+.feed{list-style:none;margin:0;padding:6px 22px}
+.feed li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #EDF1F6}.feed li:last-child{border:0}
+.feed .t{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+dialog{border:0;border-radius:16px;padding:26px;width:min(380px,92vw);box-shadow:0 24px 60px rgba(10,24,48,.35)}
+dialog::backdrop{background:rgba(10,24,48,.55);backdrop-filter:blur(3px)}
+dialog h3{margin:0 0 4px;font-size:18px}dialog input{width:100%;margin:14px 0 6px}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;padding:12px;flex-direction:row;align-items:center;gap:8px;overflow-x:auto}.brand{padding:0 8px 0 0}.brand small,.side-foot{display:none}nav{display:flex;gap:4px}nav button{width:auto;white-space:nowrap;margin:0}main{padding:0 16px 32px}.grid2{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg></div><div><b>Office Hub</b><small>Management console</small></div></div>
+    <nav id="nav">
+      <button data-v="overview" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</button>
+      <button data-v="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Daily tasks</button>
+      <button data-v="attendance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M9 15l2 2 4-4"/></svg>Attendance</button>
+    </nav>
+    <div class="side-foot"><b>Live team view</b>Everyone can view. Only admins can edit tasks and attendance.</div>
+  </aside>
+
+  <main>
+    <header>
+      <div><h1 id="title">Overview</h1><div class="sub" id="date"></div></div>
+      <div class="right"><span class="role" id="role">Staff view (read-only)</span><button class="btn" id="authBtn">Admin login</button></div>
+    </header>
+    <div id="view"></div>
+  </main>
+</div>
+
+<dialog id="login">
+  <form method="dialog" id="loginForm" style="margin:0">
+    <h3>Admin login</h3>
+    <div class="sub">Sign in to add tasks and update attendance.</div>
+    <input type="password" id="pw" placeholder="Admin password" autocomplete="current-password">
+    <div class="err" id="err"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+      <button class="btn" type="button" id="cancel">Cancel</button>
+      <button class="btn primary" type="submit">Sign in</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+// ---------- DEMO CONFIG ----------
+// This password check runs in the browser, so it is for preview only.
+// Before real use, replace it with server-side login.
+const DEMO_ADMIN_PASSWORD = "admin123";
+const STAFF = ["Gautham","Hansini","Sathya","Shiva","Sudhakar","Suresh"];
+
+const STATUS=["Not marked","Present","Late","Absent","Leave"];
+const TASK_STATUS=["Pending","Progress","Done"];
+const now=new Date();
+const pad=n=>String(n).padStart(2,"0");
+const dk=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const TODAY=dk(now);
+const todayStr=now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+let db={staff:STAFF.map((name,i)=>({id:i+1,name})),att:{},tasks:[]};
+try{const s=JSON.parse(localStorage.getItem("office-db-v2")||"null");if(s){db.att=s.att||{};db.tasks=s.tasks||[]}}catch(e){}
+let isAdmin=false;
+try{isAdmin=sessionStorage.getItem("office-admin")==="1"}catch(e){}
+let view="overview", filter="all";
+
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{try{localStorage.setItem("office-db-v2",JSON.stringify({att:db.att,tasks:db.tasks}))}catch(e){}};
+const staffOf=id=>db.staff.find(s=>s.id==id)||{name:"Unknown"};
+const initials=n=>n.slice(0,2);
+const pill=t=>`<span class="pill ${t.replace(/ /g,"-")}">${t}</span>`;
+const A=(id,day=TODAY)=>((db.att[day]||{})[id])||{s:"Not marked",in:"",out:""};
+const setA=(id,patch)=>{db.att[TODAY]=db.att[TODAY]||{};db.att[TODAY][id]=Object.assign({},A(id),patch)};
+const todayTasks=()=>db.tasks.filter(t=>t.date===TODAY);
+const hours=a=>{if(!a.in||!a.out)return "–";const[h1,m1]=a.in.split(":"),[h2,m2]=a.out.split(":");const m=(h2*60+ +m2)-(h1*60+ +m1);return m>0?(m/60).toFixed(1)+" h":"–"};
+
+function render(){
+  $("#date").textContent=todayStr;
+  $("#role").textContent=isAdmin?"Admin":"Staff view (read-only)";
+  $("#role").className="role"+(isAdmin?" admin":"");
+  $("#authBtn").textContent=isAdmin?"Log out":"Admin login";
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
+  $("#title").textContent={overview:"Overview",tasks:"Daily tasks",attendance:"Attendance report"}[view];
+  $("#view").innerHTML={overview,tasks,attendance}[view]();
+}
+
+const count=st=>db.staff.filter(s=>A(s.id).s===st).length;
+
+const IC={"grid": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>", "task": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 11l3 3 8-8\"/><path d=\"M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9\"/></svg>", "cal": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"2\"/><path d=\"M3 9h18M8 2v4M16 2v4M9 15l2 2 4-4\"/></svg>", "user": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></svg>", "clock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>", "off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M5.6 5.6l12.8 12.8\"/></svg>"};
+const AV=["#2F5BEA","#0E9F8E","#8B5CF6","#E5732F","#D6455D","#3B82C4"];
+const who=s=>`<span class="avatar" style="background:${AV[(s.id-1)%AV.length]}">${esc(initials(s.name))}</span>${esc(s.name)}`;
+const COL={Present:"#1F9D6B",Late:"#E5A02D",Absent:"#D6455D",Leave:"#3B82F6","Not marked":"#CBD3DF"};
+function donut(){
+  const tot=db.staff.length,R=52,C=2*Math.PI*R;let off=0;
+  const parts=Object.keys(COL).map(k=>[k,count(k)]);
+  const segs=parts.filter(p=>p[1]).map(p=>{const len=p[1]/tot*C;const s=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="${COL[p[0]]}" stroke-width="16" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`;off+=len;return s}).join("");
+  return `<div class="donut"><svg viewBox="0 0 140 140" width="158" height="158" role="img" aria-label="Attendance breakdown"><circle r="${R}" cx="70" cy="70" fill="none" stroke="#EEF2F7" stroke-width="16"/>${segs}<text x="70" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="#0F1B2D">${count("Present")+count("Late")}</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="#64748B">of ${tot} in</text></svg>
+  <ul class="legend">${parts.map(p=>`<li><i style="background:${COL[p[0]]}"></i>${p[0]}<b>${p[1]}</b></li>`).join("")}</ul></div>`;
+}
+function overview(){
+  const tt=todayTasks(),done=tt.filter(t=>t.status==="Done").length,tot=db.staff.length;
+  const pct=tt.length?Math.round(done/tt.length*100):0,hr=now.getHours();
+  const g=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";
+  const checked=count("Present")+count("Late");
+  const recent=tt.slice(-5).reverse();
+  return `<div class="hero"><div><h2>${g}, team</h2><p>${checked} of ${tot} staff checked in today &middot; ${done} of ${tt.length} tasks completed</p></div><div class="big"><b>${pct}%</b><span>of today&rsquo;s tasks done</span></div></div>
+  <div class="stats">
+    <div class="stat"><div class="ico" style="background:#DDF4EA;color:#14744F">${IC.user}</div><div><b>${count("Present")}</b><span>Present today</span></div></div>
+    <div class="stat"><div class="ico" style="background:#FCEFD3;color:#B7770F">${IC.clock}</div><div><b>${count("Late")}</b><span>Late arrivals</span></div></div>
+    <div class="stat"><div class="ico" style="background:#FBE3E7;color:#B42F46">${IC.off}</div><div><b>${count("Absent")+count("Leave")}</b><span>Absent or on leave</span></div></div>
+    <div class="stat"><div class="ico" style="background:#E1ECFC;color:#2459B8">${IC.task}</div><div><b>${done} / ${tt.length}</b><span>Tasks completed</span></div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h2>Attendance today</h2>${donut()}</div>
+    <div class="panel"><h2>Latest task updates</h2>${recent.length?`<ul class="feed">${recent.map(t=>`<li>${who(staffOf(t.staff))}<span class="sub">${esc(t.text)}</span><span class="t">${esc(t.time)}</span></li>`).join("")}</ul>`:`<div class="empty">No tasks logged yet today.</div>`}</div>
+  </div>
+  <div class="panel"><h2>Today by staff member</h2><div class="scroll"><table>
+    <tr><th>Staff</th><th>Attendance</th><th>Task progress</th><th>Latest task</th></tr>
+    ${db.staff.map(s=>{const t=tt.filter(x=>x.staff==s.id);const d=t.filter(x=>x.status==="Done").length;const last=t[t.length-1];const w=t.length?Math.round(d/t.length*100):0;
+      return `<tr><td>${who(s)}</td><td>${pill(A(s.id).s)}</td><td><span class="track"><span class="fill" style="width:${w}%"></span></span>${d} of ${t.length}</td><td class="wrap">${last?esc(last.text):"<span class='sub'>No tasks logged</span>"}</td></tr>`}).join("")}
+  </table></div></div>`;
+}
+
+function tasks(){
+  const list=todayTasks().filter(t=>filter==="all"||t.staff==filter).sort((a,b)=>a.time.localeCompare(b.time));
+  const opts=db.staff.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("");
+  const tm=`${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  return `<div class="panel"><h2>Work log for today
+    <select id="flt" aria-label="Filter by staff"><option value="all">All staff</option>${opts.replace(`value="${filter}"`,`value="${filter}" selected`)}</select></h2>
+    ${isAdmin?`<div class="form"><select id="nStaff" aria-label="Staff">${opts}</select><input id="nTime" type="time" value="${tm}" aria-label="Time"><input id="nText" placeholder="What did they work on?" aria-label="Task"><button class="btn primary" id="addTask">Add task</button></div>`:""}
+    <div class="scroll"><table><tr><th>Time</th><th>Staff</th><th>Task</th><th>Status</th>${isAdmin?"<th></th>":""}</tr>
+    ${list.length?list.map(t=>`<tr><td>${esc(t.time)}</td><td>${who(staffOf(t.staff))}</td><td class="wrap">${esc(t.text)}</td>
+      <td>${isAdmin?`<select data-ts="${t.id}" aria-label="Task status">${TASK_STATUS.map(x=>`<option ${x===t.status?"selected":""}>${x}</option>`).join("")}</select>`:pill(t.status)}</td>
+      ${isAdmin?`<td><button class="btn" data-del="${t.id}">Remove</button></td>`:""}</tr>`).join(""):`<tr><td colspan="5" class="empty">No tasks logged yet.${isAdmin?" Add the first one above.":""}</td></tr>`}
+    </table></div></div>`;
+}
+
+function attendance(){
+  const days=["Mon","Tue","Wed","Thu","Fri"],letter={Present:"P",Late:"L",Absent:"A",Leave:"LV"};
+  const mon=new Date(now);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+  const keys=days.map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return dk(d)});
+  return `<div class="panel"><h2>Today
+    ${isAdmin?`<button class="btn" id="csv">Download CSV</button>`:""}</h2><div class="scroll"><table>
+    <tr><th>Staff</th><th>Check-in</th><th>Check-out</th><th>Hours</th><th>Status</th></tr>
+    ${db.staff.map(s=>{const a=A(s.id);
+      return `<tr><td>${who(s)}</td>
+      <td>${isAdmin?`<input type="time" data-in="${s.id}" value="${a.in}" aria-label="Check-in">`:a.in||"–"}</td>
+      <td>${isAdmin?`<input type="time" data-out="${s.id}" value="${a.out}" aria-label="Check-out">`:a.out||"–"}</td>
+      <td>${hours(a)}</td>
+      <td>${isAdmin?`<select data-as="${s.id}" aria-label="Status">${STATUS.map(x=>`<option ${x===a.s?"selected":""}>${x}</option>`).join("")}</select>`:pill(a.s)}</td></tr>`}).join("")}
+    </table></div></div>
+  <div class="panel"><h2>This week</h2><div class="scroll"><table>
+    <tr><th>Staff</th>${days.map(d=>`<th>${d}</th>`).join("")}</tr>
+    ${db.staff.map(s=>`<tr><td>${who(s)}</td>${keys.map((k,i)=>{const st=A(s.id,k).s;return `<td><span class="dot ${st.replace(/ /g,"-")}" title="${days[i]}: ${st}">${letter[st]||"–"}</span></td>`}).join("")}</tr>`).join("")}
+  </table></div><div class="empty" style="padding-top:10px">P = present, L = late, A = absent, LV = leave, – = not marked</div></div>`;
+}
+
+// ---------- events ----------
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.dataset.v){view=t.dataset.v;render()}
+  if(t.id==="addTask"){const text=$("#nText").value.trim();if(!text){$("#nText").focus();return}
+    db.tasks.push({id:Date.now(),date:TODAY,staff:+$("#nStaff").value,time:$("#nTime").value||"09:00",text,status:"Pending"});save();render()}
+  if(t.dataset.del){db.tasks=db.tasks.filter(x=>x.id!=t.dataset.del);save();render()}
+  if(t.id==="csv"){const rows=[["Date","Staff","Check-in","Check-out","Status"],...db.staff.map(s=>{const a=A(s.id);return[TODAY,s.name,a.in,a.out,a.s]})];
+    const blob=new Blob([rows.map(r=>r.map(c=>`"${c}"`).join(",")).join("\n")],{type:"text/csv"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="attendance-"+TODAY+".csv";a.click()}
+});
+document.addEventListener("change",e=>{
+  const t=e.target,d=t.dataset;
+  if(t.id==="flt"){filter=t.value;render();return}
+  if(!isAdmin)return;
+  if(d.ts){db.tasks.find(x=>x.id==d.ts).status=t.value}
+  if(d.as){setA(d.as,{s:t.value})}
+  if(d.in){setA(d.in,{in:t.value})}
+  if(d.out){setA(d.out,{out:t.value})}
+  save();render();
+});
+$("#authBtn").onclick=()=>{
+  if(isAdmin){isAdmin=false;try{sessionStorage.removeItem("office-admin")}catch(e){}render()}
+  else{$("#pw").value="";$("#err").textContent="";$("#login").showModal();$("#pw").focus()}
+};
+$("#cancel").onclick=()=>$("#login").close();
+$("#loginForm").onsubmit=e=>{
+  if($("#pw").value!==DEMO_ADMIN_PASSWORD){e.preventDefault();$("#err").textContent="Incorrect password. Try again.";return}
+  isAdmin=true;try{sessionStorage.setItem("office-admin","1")}catch(e){}render();
+};
+render();
+</script>
+</body>
+</html>
